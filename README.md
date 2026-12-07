@@ -62,7 +62,7 @@ ui-designing-homepage/
   homepage-closing-cta/              ← gallery + samples/C01 · C03 · C04
   homepage-header/                   ← gallery + samples/P01 · P02 · P04 + default header.html
   homepage-footer/                   ← gallery + samples/P01 · P04 · P05 + default footer.html
-  homepage-compositor/               ← all 21,600 composed homepages + gallery + top 50
+  homepage-compositor/               ← all 21,600 composed homepages + gallery + 50 hand-off pages
 ```
 
 Every sample is **section-only** and self-contained (inline CSS/JS, local assets, no CDN). Do not treat one sample as a finished page.
@@ -93,7 +93,7 @@ prove the maths, the nine-aspect UI review for every combo, and the top 50 hand-
 cd ui-designing-homepage && python3 -m http.server 8125
 # → http://127.0.0.1:8125/homepage-compositor/          (gallery, filters, deep links)
 # → http://127.0.0.1:8125/homepage-compositor/pages/<combo-id>/
-# → http://127.0.0.1:8125/homepage-compositor/review/top50.html
+# → http://127.0.0.1:8125/homepage-compositor/review/
 ```
 
 See [`homepage-compositor/README.md`](homepage-compositor/README.md) for the extraction

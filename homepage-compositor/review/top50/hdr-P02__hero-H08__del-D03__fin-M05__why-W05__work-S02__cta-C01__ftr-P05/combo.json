@@ -1,6 +1,6 @@
 {
   "combo_id": "hdr-P02__hero-H08__del-D03__fin-M05__why-W05__work-S02__cta-C01__ftr-P05",
-  "label": "P02 · H08 · D03 · M05 · W05 · S02 · C01 · Ftr-P05",
+  "label": "P02 \u00b7 H08 \u00b7 D03 \u00b7 M05 \u00b7 W05 \u00b7 S02 \u00b7 C01 \u00b7 Ftr-P05",
   "index": 12071,
   "order": [
     "header",
@@ -118,29 +118,13 @@
       "trait": "centered"
     }
   },
-  "review": {
-    "total": 43,
-    "aspects": {
-      "seam": 5,
-      "hierarchy": 5,
-      "skin": 3.8,
-      "type": 4.5,
-      "motion": 5,
-      "theme": 4.8,
-      "responsive": 4.2,
-      "content": 5,
-      "feel": 4.9
-    },
-    "note": "Sticky glass bar over a glass rail hero; cashflow bars, six-tile proof field and filter grid; meridian close and centred footer. Watch: 5 surface languages read as plates.",
-    "rank": 40
-  },
   "pages": {
     "href": "pages/hdr-P02__hero-H08__del-D03__fin-M05__why-W05__work-S02__cta-C01__ftr-P05/",
-    "title": "P02 · H08 · D03 · M05 · W05 · S02 · C01 · Ftr-P05 — Nestlancer homepage compositor"
+    "title": "P02 \u00b7 H08 \u00b7 D03 \u00b7 M05 \u00b7 W05 \u00b7 S02 \u00b7 C01 \u00b7 Ftr-P05 \u2014 Nestlancer homepage compositor"
   },
   "assets": "shared/assets (logos + illustrative work images), fragments/<slot>/<folder>/{styles.css,script.js}",
   "handoff": {
-    "note": "CSS + JS inlined for single-file open; logos and illustrative work images resolve to ../../shared/assets/ inside review/ — no pages/ build and no server needed.",
+    "note": "CSS + JS inlined for single-file open; logos and illustrative work images resolve to ../../shared/assets/ inside review/ \u2014 no pages/ build and no server needed.",
     "canonical_page": "pages/hdr-P02__hero-H08__del-D03__fin-M05__why-W05__work-S02__cta-C01__ftr-P05/index.html"
   }
 }

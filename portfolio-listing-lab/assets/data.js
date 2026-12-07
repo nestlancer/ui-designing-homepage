@@ -15,31 +15,25 @@ window.NESTLANCER_DATA = {
   /* designs:start */
   topHomepages: [
     {
-      rank: 1,
       code: 'HP-01',
       title: 'Conversion Flagship',
       combo: 'P01 · H07 · D01 · M05 · W05 · S02 · C01 · Ftr-P01',
-      score: '97.51 / 100',
       href: '../homepage-compositor/review/top50/hdr-P01__hero-H07__del-D01__fin-M05__why-W05__work-S02__cta-C01__ftr-P01/index.html',
       designs: [1],
       swatches: ['#0a2543', '#1f7a72', '#f9fbfc']
     },
     {
-      rank: 3,
       code: 'HP-03',
       title: 'Orbit Pill & Command Glass',
       combo: 'P04 · H08 · D03 · M04 · W05 · S03 · C04 · Ftr-P04',
-      score: '44 / 45 (#1 Comp)',
       href: '../homepage-compositor/review/top50/hdr-P04__hero-H08__del-D03__fin-M04__why-W05__work-S03__cta-C04__ftr-P04/index.html',
       designs: [4],
       swatches: ['#1f7a72', '#3fb8ab', '#0b1720']
     },
     {
-      rank: 5,
       code: 'HP-05',
       title: 'Broadsheet Ledger & Hearth',
       combo: 'P01 · H07 · D01 · M05 · W05 · S01 · C01 · Ftr-P05',
-      score: '96.81 / 100',
       href: '../homepage-compositor/review/top50/hdr-P01__hero-H07__del-D01__fin-M05__why-W05__work-S01__cta-C01__ftr-P05/index.html',
       designs: [3, 10],
       swatches: ['#0b2945', '#0d6f64', '#f5f9f6']

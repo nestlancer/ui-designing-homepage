@@ -6,7 +6,7 @@
 >
 > This prompt is **standalone**: everything you need (canon, tokens, accessibility, size, content and gate rules) is in this file. You do not need `portfolio-listing-prompt.md`, `portfolio-prompt.md`, or `blog-prompt.md` to complete it. Where a rule is duplicated identically in the listing prompt (tokens, canon table, brand keep-rules), that duplication is intentional — the two labs must stay one brand even though they are built separately. **Do not diverge from the shared values in §5 to "be different" from the listing lab.**
 >
-> **Do not push, commit, create or switch a branch.** Preserve the active branch, all existing homepage artifacts, the rank-list records and the current template URLs.
+> **Do not push, commit, create or switch a branch.** Preserve the active branch, all existing homepage artifacts, the current template URLs.
 
 ---
 
@@ -66,33 +66,9 @@ Rules:
 
 ## 3. The Top-10 canon (single derivation source)
 
-This repo publishes **two different top-10 lists that do not agree**. Verified from the repo, not assumed:
+Brand chrome for this lab comes from the approved homepage samples below. Stored ranking scores are not part of this brief.
 
-| List | Source | Scale | Top-10 flavour |
-|---|---|---|---|
-| **User-preference rank** | `rank-list.html` (also `homepage-compositor/review/rank-list.html`), `data-userrank` / `data-userscore`, default sort `userrank` | /100 with persona sub-scores | `P01` solid header · `H01`/`H07` heroes · `D01`/`D03` delivery · `M05` · `W05` · `S01`/`S02` · `C01`/`C03` · `P01`/`P05` footers |
-| **Rubric/compositor rank** | `homepage-compositor/review/summary.json`, `homepage-compositor/tools/review.mjs`, 9 aspects | /45 | `P04` pill header · `H08` glass command rail · `D03`/`D10` · `M04`/`M01`/`M05` · `W05` · `S03`/`S10` · `C04` · `P04` |
-
-Only **4 of 20** combos appear in both lists. **Neither list may be described as a user study**; the preference scorer is a persona-weighted model, the rubric is reviewer judgement plus extracted CSS metrics.
-
-### 3.1 Canonical top 10 (primary derivation set)
-
-User-preference ranks 1–10, verified from `rank-list.html`:
-
-| # | Score | Combo | Slots |
-|---|---|---|---|
-| 1 | 97.51 | `hdr-P01__hero-H07__del-D01__fin-M05__why-W05__work-S02__cta-C01__ftr-P01` | P01 · H07 · D01 · M05 · W05 · S02 · C01 · P01 |
-| 2 | 96.85 | `hdr-P01__hero-H01__del-D01__fin-M05__why-W05__work-S02__cta-C01__ftr-P01` | P01 · H01 · D01 · M05 · W05 · S02 · C01 · P01 |
-| 3 | 96.81 | `hdr-P01__hero-H07__del-D01__fin-M05__why-W05__work-S01__cta-C01__ftr-P01` | P01 · H07 · D01 · M05 · W05 · S01 · C01 · P01 |
-| 4 | 96.75 | `hdr-P01__hero-H07__del-D01__fin-M05__why-W05__work-S02__cta-C03__ftr-P01` | P01 · H07 · D01 · M05 · W05 · S02 · C03 · P01 |
-| 5 | 96.73 | `hdr-P01__hero-H07__del-D01__fin-M05__why-W05__work-S02__cta-C01__ftr-P05` | P01 · H07 · D01 · M05 · W05 · S02 · C01 · P05 |
-| 6 | 96.52 | `hdr-P01__hero-H01__del-D03__fin-M05__why-W05__work-S02__cta-C01__ftr-P01` | P01 · H01 · D03 · M05 · W05 · S02 · C01 · P01 |
-| 7 | 96.15 | `hdr-P01__hero-H01__del-D01__fin-M05__why-W05__work-S01__cta-C01__ftr-P01` | P01 · H01 · D01 · M05 · W05 · S01 · C01 · P01 |
-| 8 | 96.05 | `hdr-P01__hero-H07__del-D01__fin-M05__why-W05__work-S01__cta-C03__ftr-P01` | P01 · H07 · D01 · M05 · W05 · S01 · C03 · P01 |
-| 9 | 96.03 | `hdr-P01__hero-H07__del-D01__fin-M05__why-W05__work-S01__cta-C01__ftr-P05` | P01 · H07 · D01 · M05 · W05 · S01 · C01 · P05 |
-| 10 | 95.82 | `hdr-P01__hero-H01__del-D03__fin-M05__why-W05__work-S01__cta-C01__ftr-P01` | P01 · H01 · D03 · M05 · W05 · S01 · C01 · P01 |
-
-**Only 13 distinct samples appear across these ten pages**: header `P01`; heroes `H01`, `H07`; delivery `D01`, `D03`; financial `M05`; why `W05`; work `S01`, `S02`; CTA `C01`, `C03`; footers `P01`, `P05`. That tight vocabulary is the point — it is what makes 20 case-study pages recognisably one brand. **These 13 files are this lab's visual grammar.** Read every one of them (markup, CSS, JS) before designing:
+**The brand-chrome set is 13 samples**: header `P01`; heroes `H01`, `H07`; delivery `D01`, `D03`; financial `M05`; why `W05`; work `S01`, `S02`; CTA `C01`, `C03`; footers `P01`, `P05`. That tight vocabulary is the point — it is what makes 20 case-study pages recognisably one brand. **These 13 files are this lab's visual grammar.** Read every one of them (markup, CSS, JS) before designing:
 
 | ID | Source file | Case-study relevance |
 |---|---|---|
@@ -507,7 +483,7 @@ portfolio-case-study-lab/
 ## 16. Hard constraints
 
 - **Do not** push, commit, create/switch/rename a branch.
-- **Do not** modify or delete existing homepage sample folders, locked copy, rank-list records, screenshots or compositor generator outputs.
+- **Do not** modify or delete existing homepage sample folders, locked copy, screenshots or compositor generator outputs.
 - **Do not** do listing or blog work: no `PL`/`BL`/`BA` templates, no `portfolio-listing-lab/`, no `blog-lab/`, no listing or blog research/analysis/canon docs, no 8-project shared-preview index. Do not create the combined `portfolio-lab/` or `portfolio-blog-lab/` folders.
 - **Do not** present the user-preference score or the rubric score as a user study, conversion proof, or independent verification of a case-study result.
 - **Do not** invent testimonials, outcomes, client identities (beyond the supplied Harbor Ops), project dates/durations/budgets, or case studies beyond the one supplied.

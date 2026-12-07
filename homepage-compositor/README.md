@@ -38,7 +38,7 @@ different — most 404s people hit are just the wrong root:
 | You want | Serve this root | Open |
 |---|---|---|
 | Everything, including all 21,600 composed pages | repository root | `/homepage-compositor/` |
-| Only the review + the 50 hand-off pages (no build needed) | `homepage-compositor/review/` | `/` or `/top50.html` |
+| Only the 50 hand-off pages (no build needed) | `homepage-compositor/review/` | `/` |
 | Just the gallery shell (no page previews) | `homepage-compositor/` | `/` |
 
 The simplest option is the bundled server, which picks the right root, redirects
@@ -54,14 +54,13 @@ node homepage-compositor/tools/serve.mjs --port 8001
 
 ```bash
 cd ui-designing-homepage && python3 -m http.server 8125        # → /homepage-compositor/
-cd homepage-compositor/review && python3 -m http.server 8001   # → /  and /top50.html
+cd homepage-compositor/review && python3 -m http.server 8001   # → /
 ```
 
 # pipeline (Node 18+, no dependencies)
 node homepage-compositor/tools/extract.mjs          # 29 samples  -> fragments/
 node homepage-compositor/tools/compose.mjs --all    # 21,600 pages (1200 per batch)
-node homepage-compositor/tools/review.mjs           # scores 21,600, writes top 50
-node homepage-compositor/tools/gallery.mjs          # index.html + review/top50*
+node homepage-compositor/tools/gallery.mjs          # index.html + review/top50 hand-off copies
 node homepage-compositor/tools/verify.mjs           # all gates, writes verify.log
 npm i --no-save linkedom
 node homepage-compositor/tools/handoff-smoke.mjs    # boot the 50 hand-off copies
@@ -86,19 +85,15 @@ homepage-compositor/
     assets/                   logos (4 SVG) + illustrative work images (8 JPG)
   pages/<combo-id>/           index.html + combo.json  (21,600 folders)
   review/
-    scores.json               all 21,600 review records, ranked
-    summary.json              distribution, top-50 table
-    methodology.md            how the review was scored
-    top50.html                ranked top-50 table with per-aspect scores
     index.html                landing page for serving review/ as its own root
     shared/assets/            bundled copy of the 12 assets the hand-off pages need
     top50/<combo-id>/         hand-off copy: single file, CSS + JS inlined, assets local
-  tools/                      extract · compose · review · gallery · verify ·
+  tools/                      extract · compose · gallery · verify ·
                               dom-smoke · handoff-smoke · serve + lib/
 ```
 
 `pages/` holds **~830 MB** because each of the 21,600 folders carries a full
-`combo.json` (slot provenance + its review block) next to a ~31 KB `index.html`.
+`combo.json` (slot provenance) next to a ~31 KB `index.html`.
 The page itself does not inline CSS or JS: it links the eight fragment stylesheets and
 the fragment scripts, so the 29 designs exist once on disk. That is why a page is
 31 KB instead of 150 KB, and why `pages/` stays around 0.8 GB rather than 3 GB.
@@ -165,19 +160,10 @@ FIG labels, section ids (`#how-it-works`, `#financial-clarity`, `#why-nestlancer
   lands under P02/P04 instead of behind them;
 - `#main{tabindex="-1"}` so the skip link moves real keyboard focus.
 
-## Review
+## Hand-off pages
 
-`tools/review.mjs` scores all 21,600 combinations on the nine aspects (45 max) and
-writes `review/scores.json`, `review/summary.json`, a review block into every
-`pages/<combo-id>/combo.json`, and the top 50. The rubric — what is measured, what is
-a reviewer judgement, and what was **not** verified — is in
-[`review/methodology.md`](review/methodology.md).
-
-Result: **top 44/45 · median 41/45 · mean 40.94 · lowest 38/45**.
-
-The top 50 is diversity-aware inside score ties: the first 20 picks cover distinct
-hero × work pairings, the remaining 30 are strict score order. Ties are broken by the
-unrounded score, then canonical index, so the list is reproducible.
+Fifty composed homepages are bundled under `review/top50/<combo-id>/`. Each copy
+inlines its CSS and JS and resolves logos and work images from `review/shared/assets/`.
 
 ## Behavioural check (all 21,600 pages)
 
@@ -246,10 +232,9 @@ with the composed page, so this cannot regress silently.
    `review/` folder is portable — it can be served on its own, zipped, or opened from
    disk, with no `pages/` build and no network.
 5. `pages/` is not in the clone. The gallery detects that at runtime: it keeps the
-   filters, deep links and scores, links the 50 reviewed combos to their bundled
+   filters and deep links, links the 50 hand-off combos to their bundled
    copies, and marks the remaining rows `not built` with the one-line build command
-   instead of sending you to a 404. `review/top50.html` does the same for its
-   "live page" links.
+   instead of sending you to a 404.
 
 ## Gates at a glance (last full run)
 
@@ -268,11 +253,6 @@ anchors preserved (how-it-works, why-nestlancer, selected-work, start, main): YE
 batches run: 18/18 (batch size 1200) · pages on disk: 21600/21600
 combo.json present: 21600/21600 · manifest entries: 21600
 sample-ID cross-check: 21600/21600 · failed writes: 0                     Gate: PASS
-
-## UI REVIEW GATE
-combos reviewed: 21600/21600 · scores written: 21600/21600
-top score: 44/45 · lowest: 38/45 · median: 41/45 · mean: 40.94
-top50 list written: YES · top50 folders on disk: 50/50                    Gate: PASS
 
 ## VERIFY GATE
 automated count/markers: PASS · sample-ID cross-check: PASS
@@ -295,7 +275,6 @@ want to browse all 21,600, rebuild byte-identically in ~15 seconds:
 
 ```bash
 node homepage-compositor/tools/compose.mjs --all      # or --resume to fill gaps only
-node homepage-compositor/tools/review.mjs             # re-attach review blocks + top 50
 node homepage-compositor/tools/gallery.mjs            # rebuild gallery + hand-off copies
 ```
 
@@ -305,4 +284,4 @@ node homepage-compositor/tools/gallery.mjs            # rebuild gallery + hand-o
 
 Same `inventory.json` + same `fragments/` ⇒ byte-stable combo ids, file set and
 manifest. Order is canonical (header → … → footer, each slot in the order of its lab's
-shortlist); no randomness anywhere in extraction, composition or ranking.
+shortlist); no randomness anywhere in extraction or composition.

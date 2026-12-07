@@ -106,14 +106,13 @@ server.listen(port, host, () => {
   if (reviewOnly) {
     lines.push(
       `  review      ${base}/`,
-      `  top 50      ${base}/top50.html`,
-      `  top page    ${base}/top50/${JSON.parse(fs.readFileSync(path.join(COMPOSITOR, 'review', 'summary.json'), 'utf8')).top50[0].combo_id}/index.html`,
+      `  hand-off    ${base}/top50/`,
     );
   } else {
     lines.push(
       `  gallery     ${base}/homepage-compositor/`,
       `  review      ${base}/homepage-compositor/review/`,
-      `  top 50      ${base}/homepage-compositor/review/top50.html`,
+      `  hand-off    ${base}/homepage-compositor/review/top50/`,
       `  a page      ${base}/homepage-compositor/pages/<combo-id>/`,
     );
   }

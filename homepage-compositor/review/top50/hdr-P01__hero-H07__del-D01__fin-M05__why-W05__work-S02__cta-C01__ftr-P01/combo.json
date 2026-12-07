@@ -1,6 +1,6 @@
 {
   "combo_id": "hdr-P01__hero-H07__del-D01__fin-M05__why-W05__work-S02__cta-C01__ftr-P01",
-  "label": "P01 · H07 · D01 · M05 · W05 · S02 · C01 · Ftr-P01",
+  "label": "P01 \u00b7 H07 \u00b7 D01 \u00b7 M05 \u00b7 W05 \u00b7 S02 \u00b7 C01 \u00b7 Ftr-P01",
   "index": 3141,
   "order": [
     "header",
@@ -118,29 +118,13 @@
       "trait": "bar"
     }
   },
-  "review": {
-    "total": 43,
-    "aspects": {
-      "seam": 5,
-      "hierarchy": 5,
-      "skin": 4.1,
-      "type": 4.5,
-      "motion": 5,
-      "theme": 4.8,
-      "responsive": 4.4,
-      "content": 5,
-      "feel": 4.9
-    },
-    "note": "Solid bar over a money-first hero; cashflow bars, six-tile proof field and filter grid; meridian close and classic footer. Motion sits at 11/24; both themes hold.",
-    "rank": 4
-  },
   "pages": {
     "href": "pages/hdr-P01__hero-H07__del-D01__fin-M05__why-W05__work-S02__cta-C01__ftr-P01/",
-    "title": "P01 · H07 · D01 · M05 · W05 · S02 · C01 · Ftr-P01 — Nestlancer homepage compositor"
+    "title": "P01 \u00b7 H07 \u00b7 D01 \u00b7 M05 \u00b7 W05 \u00b7 S02 \u00b7 C01 \u00b7 Ftr-P01 \u2014 Nestlancer homepage compositor"
   },
   "assets": "shared/assets (logos + illustrative work images), fragments/<slot>/<folder>/{styles.css,script.js}",
   "handoff": {
-    "note": "CSS + JS inlined for single-file open; logos and illustrative work images resolve to ../../shared/assets/ inside review/ — no pages/ build and no server needed.",
+    "note": "CSS + JS inlined for single-file open; logos and illustrative work images resolve to ../../shared/assets/ inside review/ \u2014 no pages/ build and no server needed.",
     "canonical_page": "pages/hdr-P01__hero-H07__del-D01__fin-M05__why-W05__work-S02__cta-C01__ftr-P01/index.html"
   }
 }

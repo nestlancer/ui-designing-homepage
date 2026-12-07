@@ -1,6 +1,6 @@
 {
   "combo_id": "hdr-P04__hero-H08__del-D10__fin-M05__why-W05__work-S03__cta-C04__ftr-P04",
-  "label": "P04 · H08 · D10 · M05 · W05 · S03 · C04 · Ftr-P04",
+  "label": "P04 \u00b7 H08 \u00b7 D10 \u00b7 M05 \u00b7 W05 \u00b7 S03 \u00b7 C04 \u00b7 Ftr-P04",
   "index": 20149,
   "order": [
     "header",
@@ -118,29 +118,13 @@
       "trait": "float"
     }
   },
-  "review": {
-    "total": 43,
-    "aspects": {
-      "seam": 4.8,
-      "hierarchy": 5,
-      "skin": 4.4,
-      "type": 4.5,
-      "motion": 5,
-      "theme": 4.8,
-      "responsive": 4.3,
-      "content": 5,
-      "feel": 4.6
-    },
-    "note": "Floating pill bar over a glass rail hero; cashflow bars, six-tile proof field and sticky viewer; editorial endnote and floating footer card. Motion sits at 11/24; both themes hold.",
-    "rank": 10
-  },
   "pages": {
     "href": "pages/hdr-P04__hero-H08__del-D10__fin-M05__why-W05__work-S03__cta-C04__ftr-P04/",
-    "title": "P04 · H08 · D10 · M05 · W05 · S03 · C04 · Ftr-P04 — Nestlancer homepage compositor"
+    "title": "P04 \u00b7 H08 \u00b7 D10 \u00b7 M05 \u00b7 W05 \u00b7 S03 \u00b7 C04 \u00b7 Ftr-P04 \u2014 Nestlancer homepage compositor"
   },
   "assets": "shared/assets (logos + illustrative work images), fragments/<slot>/<folder>/{styles.css,script.js}",
   "handoff": {
-    "note": "CSS + JS inlined for single-file open; logos and illustrative work images resolve to ../../shared/assets/ inside review/ — no pages/ build and no server needed.",
+    "note": "CSS + JS inlined for single-file open; logos and illustrative work images resolve to ../../shared/assets/ inside review/ \u2014 no pages/ build and no server needed.",
     "canonical_page": "pages/hdr-P04__hero-H08__del-D10__fin-M05__why-W05__work-S03__cta-C04__ftr-P04/index.html"
   }
 }

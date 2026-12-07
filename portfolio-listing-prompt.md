@@ -123,33 +123,9 @@ Rules:
 
 Homepage top-10 / top-50 compositions are the Nestlancer **brand grammar** for header, footer, tokens, FIG voice and closing CTAs. They are **not** the primary parent for the chronological work-timeline composition. Timeline layout parents live in Gate R (§4).
 
-This repo publishes **two different top-10 lists that do not agree**. Verified from the repo, not assumed:
+Brand chrome for this lab comes from the approved homepage samples below. Stored ranking scores are not part of this brief.
 
-| List | Source | Scale | Top-10 flavour |
-|---|---|---|---|
-| **User-preference rank** | `rank-list.html` (also `homepage-compositor/review/rank-list.html`), `data-userrank` / `data-userscore`, default sort `userrank` | /100 with persona sub-scores | `P01` solid header · `H01`/`H07` heroes · `D01`/`D03` delivery · `M05` · `W05` · `S01`/`S02` · `C01`/`C03` · `P01`/`P05` footers |
-| **Rubric/compositor rank** | `homepage-compositor/review/summary.json`, `homepage-compositor/tools/review.mjs`, 9 aspects | /45 | `P04` pill header · `H08` glass command rail · `D03`/`D10` · `M04`/`M01`/`M05` · `W05` · `S03`/`S10` · `C04` · `P04` |
-
-Only **4 of 20** combos appear in both lists. **Neither list may be described as a user study**; the preference scorer is a persona-weighted model, the rubric is reviewer judgement plus extracted CSS metrics.
-
-### 3.1 Canonical top 10 — brand chrome set (read for chrome, not for timeline spine)
-
-User-preference ranks 1–10, verified from `rank-list.html` (quoted so brand chrome stays aligned with the homepage lab):
-
-| # | Score | Combo | Slots |
-|---|---|---|---|
-| 1 | 97.51 | `hdr-P01__hero-H07__del-D01__fin-M05__why-W05__work-S02__cta-C01__ftr-P01` | P01 · H07 · D01 · M05 · W05 · S02 · C01 · P01 |
-| 2 | 96.85 | `hdr-P01__hero-H01__del-D01__fin-M05__why-W05__work-S02__cta-C01__ftr-P01` | P01 · H01 · D01 · M05 · W05 · S02 · C01 · P01 |
-| 3 | 96.81 | `hdr-P01__hero-H07__del-D01__fin-M05__why-W05__work-S01__cta-C01__ftr-P01` | P01 · H07 · D01 · M05 · W05 · S01 · C01 · P01 |
-| 4 | 96.75 | `hdr-P01__hero-H07__del-D01__fin-M05__why-W05__work-S02__cta-C03__ftr-P01` | P01 · H07 · D01 · M05 · W05 · S02 · C03 · P01 |
-| 5 | 96.73 | `hdr-P01__hero-H07__del-D01__fin-M05__why-W05__work-S02__cta-C01__ftr-P05` | P01 · H07 · D01 · M05 · W05 · S02 · C01 · P05 |
-| 6 | 96.52 | `hdr-P01__hero-H01__del-D03__fin-M05__why-W05__work-S02__cta-C01__ftr-P01` | P01 · H01 · D03 · M05 · W05 · S02 · C01 · P01 |
-| 7 | 96.15 | `hdr-P01__hero-H01__del-D01__fin-M05__why-W05__work-S01__cta-C01__ftr-P01` | P01 · H01 · D01 · M05 · W05 · S01 · C01 · P01 |
-| 8 | 96.05 | `hdr-P01__hero-H07__del-D01__fin-M05__why-W05__work-S01__cta-C03__ftr-P01` | P01 · H07 · D01 · M05 · W05 · S01 · C03 · P01 |
-| 9 | 96.03 | `hdr-P01__hero-H07__del-D01__fin-M05__why-W05__work-S01__cta-C01__ftr-P05` | P01 · H07 · D01 · M05 · W05 · S01 · C01 · P05 |
-| 10 | 95.82 | `hdr-P01__hero-H01__del-D03__fin-M05__why-W05__work-S01__cta-C01__ftr-P01` | P01 · H01 · D03 · M05 · W05 · S01 · C01 · P01 |
-
-**Only 13 distinct samples appear across these ten pages.** Read them for **brand craft** (tokens, type, chrome, FIG eyebrow, card radius, closing CTA), **not** as the composition to clone for the work timeline:
+**These samples are the brand-chrome set.** Read them for **brand craft** (tokens, type, chrome, FIG eyebrow, card radius, closing CTA), **not** as the composition to clone for the work timeline:
 
 | ID | Source file | Allowed use in this lab | Forbidden use |
 |---|---|---|---|
@@ -576,7 +552,7 @@ portfolio-listing-lab/
 ## 16. Hard constraints
 
 - **Do not** push, commit, create/switch/rename a branch.
-- **Do not** modify or delete existing homepage sample folders, locked copy, rank-list records, screenshots or compositor generator outputs.
+- **Do not** modify or delete existing homepage sample folders, locked copy, screenshots or compositor generator outputs.
 - **Do not** do case-study or blog work: no `PD`/`BL`/`BA` templates, no `portfolio-case-study-lab/`, no `blog-lab/`, no case-study or blog research/analysis/canon docs, no Harbor Ops narrative body, no before/after or annotated case-study components. Do not create the combined `portfolio-lab/` or `portfolio-blog-lab/` folders.
 - **Do not** present the user-preference score or the rubric score as a user study, conversion proof, or independent verification of a case-study result.
 - **Do not** invent testimonials, outcomes, client identities, project dates/durations/budgets, or case studies for projects that have none supplied.

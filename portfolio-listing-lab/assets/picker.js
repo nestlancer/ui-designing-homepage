@@ -56,8 +56,7 @@
       return `
         <article class="hp-card ${selected ? 'is-selected' : ''}" data-hp-card="${esc(hp.code)}">
           <div class="hp-card-top">
-            <span class="hp-rank">#${hp.rank} · ${esc(hp.code)}</span>
-            <span class="hp-score">${esc(hp.score)}</span>
+            <span class="hp-rank">${esc(hp.code)}</span>
           </div>
           <h3>${esc(hp.title)}</h3>
           <p class="hp-combo">${esc(hp.combo)}</p>
