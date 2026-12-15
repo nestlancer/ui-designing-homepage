@@ -1,0 +1,8 @@
+{
+  "sample": "N02-orbit-dock",
+  "section": "header",
+  "concept": "Orbit dock",
+  "objective": "Designed to outperform the live header on navigation clarity, mobile target size, focus visibility, and menu usability.",
+  "description": "A softly elevated dock that keeps desktop actions together and gives mobile navigation generous targets.",
+  "verifiedRoutes": true
+}

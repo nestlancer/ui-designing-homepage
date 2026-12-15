@@ -98,7 +98,7 @@ ul,ol{margin:0}
 .hub-badges{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:10px 0 12px}
 .hub-badges li{font-family:var(--mono);font-size:11px;padding:3px 9px;border:1px solid var(--line);border-radius:var(--chip);color:var(--ink-2);background:var(--surface-2)}
 .hub-badges .pct{background:var(--teal-soft);border-color:var(--teal-soft);color:var(--teal-hover);font-weight:700}
-[data-theme="dark"] .hub-badges .pct{color:var(--teal)}
+[data-theme="dark"] .hub-badges .pct{color:var(--ink)}
 .hub-progress{height:6px;border-radius:var(--pill);background:var(--tint);overflow:hidden}
 .hub-fill{display:block;height:100%;border-radius:var(--pill);background:linear-gradient(90deg,var(--teal),var(--glow));width:100%}
 .js .hub-fill{width:0;transition:width .9s .3s cubic-bezier(.22,.61,.36,1)}
@@ -150,13 +150,14 @@ ul,ol{margin:0}
 </style>
 </head>
 <body>
-<button class="theme-fab" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">
-  <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-  <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-</button>
+
 
 <main>
   <section class="hero h03" aria-labelledby="hero-title">
+  <button class="theme-fab" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">
+  <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+  <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+</button>
     <div class="wrap hero-in">
       <div class="rule" data-reveal aria-hidden="true"></div>
       <div class="hero-meta" data-reveal style="--d:60ms">

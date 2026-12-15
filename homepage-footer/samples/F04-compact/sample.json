@@ -1,0 +1,9 @@
+{
+  "sample": "F04-compact",
+  "section": "footer",
+  "concept": "Compact center",
+  "objective": "Designed to outperform the live footer on link target size, group scanability, brand recognition, and responsive fit.",
+  "description": "A centered, compact footer keeps the full wordmark, locked copy, named groups, and legal destinations scannable.",
+  "lockedCopy": true,
+  "verifiedRoutes": true
+}

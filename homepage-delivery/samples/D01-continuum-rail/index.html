@@ -135,13 +135,14 @@ p{margin:0}
 </style>
 </head>
 <body>
-<button class="theme-fab" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">
-  <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-  <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-</button>
+
 
 <main>
 <section class="delivery" id="how-it-works" aria-labelledby="delivery-title">
+  <button class="theme-fab" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">
+  <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+  <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+</button>
   <div class="wrap">
     <div class="head" data-reveal>
       <p class="eyebrow">FIG 02 · DELIVERY NARRATIVE</p>
@@ -176,24 +177,24 @@ p{margin:0}
 
     <!-- Steps grid -->
     <div class="steps">
-      <article class="step" data-reveal style="--d:100ms">
+      <article class="step" data-reveal style="--d:100ms" aria-labelledby="D01-continuum-rail-article-title-01">
         <span class="k">02.1</span>
-        <h3>Request</h3>
+        <h3 id="D01-continuum-rail-article-title-01">Request</h3>
         <p>Scoped intake, not a ticket black hole.</p>
       </article>
-      <article class="step" data-reveal style="--d:160ms">
+      <article class="step" data-reveal style="--d:160ms" aria-labelledby="D01-continuum-rail-article-title-02">
         <span class="k">02.2</span>
-        <h3>Quote</h3>
+        <h3 id="D01-continuum-rail-article-title-02">Quote</h3>
         <p>Fixed-price line items with milestones.</p>
       </article>
-      <article class="step" data-reveal style="--d:220ms">
+      <article class="step" data-reveal style="--d:220ms" aria-labelledby="D01-continuum-rail-article-title-03">
         <span class="k">02.3</span>
-        <h3>Build</h3>
+        <h3 id="D01-continuum-rail-article-title-03">Build</h3>
         <p>Live progress, files, and messages.</p>
       </article>
-      <article class="step" data-reveal style="--d:280ms">
+      <article class="step" data-reveal style="--d:280ms" aria-labelledby="D01-continuum-rail-article-title-04">
         <span class="k">02.4</span>
-        <h3>Pay &amp; release</h3>
+        <h3 id="D01-continuum-rail-article-title-04">Pay &amp; release</h3>
         <p>Milestone pay with Razorpay / UPI.</p>
       </article>
     </div>

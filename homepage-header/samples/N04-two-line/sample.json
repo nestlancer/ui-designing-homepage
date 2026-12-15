@@ -1,0 +1,8 @@
+{
+  "sample": "N04-two-line",
+  "section": "header",
+  "concept": "Two-line map",
+  "objective": "Designed to outperform the live header on navigation clarity, mobile target size, focus visibility, and menu usability.",
+  "description": "A two-level desktop information rail, with a single compact mobile bar and accessible menu.",
+  "verifiedRoutes": true
+}

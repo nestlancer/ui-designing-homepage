@@ -1,0 +1,8 @@
+{
+  "sample": "N01-clarity-rail",
+  "section": "header",
+  "concept": "Clarity rail",
+  "objective": "Designed to outperform the live header on navigation clarity, mobile target size, focus visibility, and menu usability.",
+  "description": "A crisp full-width rail with the complete desktop destination map and a clearly labeled, keyboard-operable mobile menu.",
+  "verifiedRoutes": true
+}

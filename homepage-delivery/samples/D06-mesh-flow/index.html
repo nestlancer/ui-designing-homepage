@@ -58,12 +58,14 @@ h2{color:var(--ink);font-weight:700;letter-spacing:-.02em;line-height:1.08;margi
 .js [data-reveal]{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,.61,.36,1);transition-delay:var(--d,0ms)}
 .js [data-reveal].is-in{opacity:1;transform:translateY(0)}
 @media(prefers-reduced-motion:reduce){.js [data-reveal]{opacity:1;transform:none;transition:none}.path-fg{transition:none;stroke-dashoffset:275}.dot-active{animation:none}.fill{transition:none}}
+[data-theme="dark"] .dot-done,[data-theme="dark"] .badge-done,[data-theme="dark"] .badge-active{color:var(--bg)}
 </style>
 </head>
 <body>
-<button class="theme-fab" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+
 <main>
 <section class="delivery" id="how-it-works" aria-labelledby="delivery-title">
+  <button class="theme-fab" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
   <div class="contour" data-reveal aria-hidden="true">
     <svg viewBox="0 0 1160 320" preserveAspectRatio="none" aria-hidden="true"><path class="path-bg" d="M80 210 C 280 80, 420 300, 620 160 S 900 80, 1080 180"/><path class="path-fg" d="M80 210 C 280 80, 420 300, 620 160 S 900 80, 1080 180"/></svg>
     <div class="waypoint" style="left:7%;top:65%"><span class="dot dot-done">01</span><b>Discovery</b></div>
@@ -79,10 +81,10 @@ h2{color:var(--ink);font-weight:700;letter-spacing:-.02em;line-height:1.08;margi
       <p class="sr-only">Timeline: Discovery — Done; UI Design — Done; Frontend — Active 68%; QA &amp; release — Queued. Preview — illustrative timeline, not live client data.</p>
     </div>
     <div class="trail">
-      <article class="card" data-reveal style="--d:0ms"><b>02.1 — REQUEST</b><h3>Request</h3><p>Scoped intake, not a ticket black hole.</p><span class="meta"><i></i> Done — intake audit</span></article>
-      <article class="card" data-reveal style="--d:60ms"><b>02.2 — QUOTE</b><h3>Quote</h3><p>Fixed-price line items with milestones.</p><span class="meta"><i></i> Done — lock scope</span></article>
-      <article class="card" data-reveal style="--d:120ms"><b>02.3 — BUILD</b><h3>Build</h3><p>Live progress, files, and messages.</p><span class="meta"><i style="background:var(--teal)"></i> Live <span data-count="68" data-suffix="%">68%</span> Active</span></article>
-      <article class="card" data-reveal style="--d:180ms"><b>02.4 — PAY</b><h3>Pay &amp; release</h3><p>Milestone pay with Razorpay / UPI.</p><span class="meta"><i class="q"></i> Queued</span></article>
+      <article class="card" data-reveal style="--d:0ms" aria-labelledby="D06-mesh-flow-article-title-01"><b>02.1 — REQUEST</b><h3 id="D06-mesh-flow-article-title-01">Request</h3><p>Scoped intake, not a ticket black hole.</p><span class="meta"><i></i> Done — intake audit</span></article>
+      <article class="card" data-reveal style="--d:60ms" aria-labelledby="D06-mesh-flow-article-title-02"><b>02.2 — QUOTE</b><h3 id="D06-mesh-flow-article-title-02">Quote</h3><p>Fixed-price line items with milestones.</p><span class="meta"><i></i> Done — lock scope</span></article>
+      <article class="card" data-reveal style="--d:120ms" aria-labelledby="D06-mesh-flow-article-title-03"><b>02.3 — BUILD</b><h3 id="D06-mesh-flow-article-title-03">Build</h3><p>Live progress, files, and messages.</p><span class="meta"><i style="background:var(--teal)"></i> Live <span data-count="68" data-suffix="%">68%</span> Active</span></article>
+      <article class="card" data-reveal style="--d:180ms" aria-labelledby="D06-mesh-flow-article-title-04"><b>02.4 — PAY</b><h3 id="D06-mesh-flow-article-title-04">Pay &amp; release</h3><p>Milestone pay with Razorpay / UPI.</p><span class="meta"><i class="q"></i> Queued</span></article>
     </div>
     <div class="timeline" data-reveal style="--d:220ms" role="group" aria-label="Timeline — illustrative">
       <div class="col"><b>Discovery</b><span class="badge badge-done">Done</span></div>

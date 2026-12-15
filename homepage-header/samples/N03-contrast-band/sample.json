@@ -1,0 +1,8 @@
+{
+  "sample": "N03-contrast-band",
+  "section": "header",
+  "concept": "Contrast band",
+  "objective": "Designed to outperform the live header on navigation clarity, mobile target size, focus visibility, and menu usability.",
+  "description": "A high-contrast ink bar with a teal primary action, visible focus, and a full-screen mobile menu.",
+  "verifiedRoutes": true
+}
