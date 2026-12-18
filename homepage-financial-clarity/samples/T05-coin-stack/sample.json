@@ -1,0 +1,34 @@
+{
+  "id": "T05",
+  "name": "Coin Stack",
+  "thesis": "Payments as physical stacks of coins: height is the amount and the top coin carries the status colour — mass instead of moving numbers, with the collected total held in a separate vault card.",
+  "analysis_link": "G1 (no count-up on locked figures) + G10 (shape-led, the money lab had no objects) + G13 (vault card stays visually distinct from FIG 04's ₹4.2L block) + G9 (light/dark parity: every surface flips on tokens, no dead hexes)",
+  "shapes_primary": [
+    "coins / ellipses",
+    "stacked cylinders",
+    "shelf rule"
+  ],
+  "mood": "tangible · settled · unbanky",
+  "signature_motion": "coins drop and settle into their stack, 38 ms apart, opacity + translateY only; numerals never animate",
+  "axes": {
+    "geometry": "three stacks on a shelf + vault summary card",
+    "shape_language": "height = amount, top coin = state",
+    "hierarchy": "amount above stack → state beneath → vault total beside",
+    "material": "mint gradient stage + white vault card",
+    "motion": "staggered coin settle"
+  },
+  "treats_gaps": [
+    "G1",
+    "G2",
+    "G4",
+    "G10"
+  ],
+  "authored": "manual-artist",
+  "locked_content": "H2, support, three rows, ₹4,28,500 collected, PREVIEW · ILLUSTRATIVE, Preview, not a live checkout, Razorpay · Bank · UPI · PCI · India rails",
+  "file": "samples/T05-coin-stack/index.html",
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "theme_notes": "Coins invert to dark metal with a teal rim on the shelves; the coloured top disc keeps the status hue, so the stack silhouette survives the flip."
+}

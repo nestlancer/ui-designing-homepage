@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function(){try{
+  var t=new URLSearchParams(location.search).get('theme');
+  if(!t){t=localStorage.getItem('nl-theme');}
+  if(t!=='dark'&&t!=='light'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+  document.documentElement.setAttribute('data-theme',t);
+}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
+</script>
+<title>T15 · Orbit Rails — FIG 03 money surface</title>
+<meta name="description" content="Temp financial-clarity lab, template T15: the collected total at the centre, three payment satellites on an orbit, India rails on the outer ring.">
+<style>
+:root{
+  --bg:#f9fbfc;--surface:#fff;--surface-2:#f4f8f9;--mint:#eef7f5;
+  --ink:#0a2543;--ink-2:#123a5e;--body:#4a5c6e;--muted:#5f7080;--line:#e3ebe9;
+  --teal:#1f7a72;--teal-soft:#d9ece9;--pending:#8a4b00;
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:ui-monospace,"IBM Plex Mono","SF Mono",Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --bg:#0b1720;--surface:#0f1e29;--surface-2:#12242f;--mint:#10272a;
+  --ink:#e8eef4;--ink-2:#d3dde6;--body:#b9c6d0;--muted:#8aa0b3;--line:rgba(255,255,255,.10);
+  --teal:#2fa59b;--teal-soft:#14343a;--pending:#e0b062;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 520px at 50% -8%,var(--mint),transparent 62%),var(--bg);color:var(--body);font-family:var(--font);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h2,p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;z-index:20;background:#fff;color:var(--ink);padding:10px 14px;border-radius:8px;border:1px solid var(--line)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:999px}
+.bar{display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:1px solid rgba(10,37,67,.08)}
+[data-theme="dark"] .bar{border-bottom-color:rgba(255,255,255,.09)}
+[data-theme="dark"] .ring-outer{stroke:rgba(63,184,171,.42)}
+.bar img{height:22px;width:80px}
+.bar .tag{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--muted)}
+.bar a{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--teal);text-decoration:none;white-space:nowrap}
+.bar a:hover{text-decoration:underline}
+.wrap{max-width:1040px;margin:0 auto;padding:clamp(26px,4.4vw,54px) 22px clamp(42px,6vw,70px)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--teal);font-weight:600}
+h2{color:var(--ink);font-size:clamp(27px,4vw,42px);line-height:1.1;letter-spacing:-.025em;margin:12px 0 10px;max-width:22ch}
+.support{font-size:clamp(15px,1.5vw,16.5px);max-width:52ch}
+
+.orbit{margin:clamp(20px,3.6vw,38px) auto 0;width:min(560px,100%);aspect-ratio:1;position:relative;display:grid;place-items:center}
+.orbit svg{position:absolute;inset:0;width:100%;height:100%}
+.ring{fill:none;stroke:var(--line);stroke-width:1}
+.ring-outer{stroke-dasharray:3 7;stroke:#cfdcdd}
+[data-theme="dark"]{--orbit-dash:rgba(63,184,171,.42)}
+.js .ring-outer{animation:spin 46s linear infinite}
+.orbit:hover .ring-outer,.orbit:focus-within .ring-outer{animation-play-state:paused}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hub{position:relative;z-index:2;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:50%;width:50%;aspect-ratio:1;display:grid;place-content:center;box-shadow:0 18px 40px -28px rgba(10,37,67,.5);padding:6%}
+.hub .lab{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--muted);display:block;margin-bottom:8px}
+.hub .n{display:block;font-size:clamp(24px,4.4vw,38px);font-weight:700;color:var(--ink);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.hub .c{display:block;font-size:12.5px;color:var(--muted);margin-top:8px}
+.sat{position:absolute;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 12px;box-shadow:0 12px 26px -20px rgba(10,37,67,.5);display:flex;align-items:center;gap:9px;z-index:3;white-space:nowrap}
+.sat .d{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+.sat .tx{font-size:12.5px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.sat .lb{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--muted);display:block;line-height:1.4}
+.sat-1{left:50%;top:8.5%;transform:translate(-50%,-50%)}
+.sat-2{left:86%;top:70%;transform:translate(-50%,-50%)}
+.sat-3{left:14%;top:70%;transform:translate(-50%,-50%)}
+.d-paid{background:var(--teal)}.d-pend{background:#b8802a}.d-due{background:#5f7d97}
+
+.below{margin-top:clamp(18px,3vw,30px);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;padding-top:16px;border-top:1px solid var(--line)}
+.rails{display:flex;gap:6px;flex-wrap:wrap}
+.rails li{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+.note{font-size:12.5px;color:var(--muted);max-width:46ch}
+.note b{color:var(--ink-2);font-weight:600}
+.stamp{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--muted);text-align:center;margin-top:12px}
+@media (max-width:640px){
+  .orbit{width:min(340px,100%)}
+  .hub{width:44%}
+  .hub .n{font-size:clamp(20px,7vw,26px)}
+  .sat{padding:6px 9px;gap:6px}
+  .sat .tx{font-size:11.5px}
+  .sat .lb{display:none}
+  .sat-1{top:6%}
+  .sat-2{left:90%;top:72%}
+  .sat-3{left:10%;top:72%}
+}
+/* dark: orbit gives off a faint teal halo, satellites lift off the plane */
+[data-theme="dark"] .orbit::before{content:"";position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle,rgba(47,165,155,.11),rgba(47,165,155,0) 72%);pointer-events:none}
+[data-theme="dark"] .hub{box-shadow:0 20px 46px -26px rgba(0,0,0,.95)}
+[data-theme="dark"] .sat{box-shadow:0 14px 30px -18px rgba(0,0,0,.95)}
+@media (prefers-reduced-motion:reduce){
+  .js .ring-outer{animation:none}
+}
+
+@media (max-width:520px){.bar{gap:10px}.bar .tag{max-width:38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;letter-spacing:.08em}.bar a{flex:0 0 auto}}
+
+.bar a{white-space:nowrap}
+.theme-fab{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);display:grid;place-items:center;cursor:pointer;padding:0;margin-left:auto;flex:0 0 auto}
+.theme-fab:hover{border-color:var(--teal);color:var(--teal)}
+.theme-fab svg{width:16px;height:16px;display:block}
+.theme-fab .i-moon{display:none}
+[data-theme="dark"] .theme-fab .i-sun{display:none}
+[data-theme="dark"] .theme-fab .i-moon{display:block}
+.bar .logo-dark{display:none}
+[data-theme="dark"] .bar .logo-light{display:none}
+[data-theme="dark"] .bar .logo-dark{display:block}
+</style>
+</head>
+<body>
+<a class="skip" href="#money">Skip to money section</a>
+<div class="bar">
+  <img class="logo-light" src="../../assets/logo-full-light.svg" alt="Nestlancer" width="80" height="22">
+  <img class="logo-dark" src="../../assets/logo-full-dark.svg" alt="" width="80" height="22" aria-hidden="true">
+  <span class="tag">MONEY LAB · T15 ORBIT RAILS</span>
+  <button class="theme-fab" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+    <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+    <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg>
+  </button>
+  <a href="../../index.html">All templates →</a>
+</div>
+
+<main class="wrap" id="money">
+  <p class="eyebrow">FIG 03 · MONEY SURFACE</p>
+  <h2>Financial clarity for every milestone.</h2>
+  <p class="support">Milestone gates, tabular ₹, and India rails — finance your team can audit.</p>
+
+  <div class="orbit">
+    <svg viewBox="0 0 520 520" aria-hidden="true">
+      <circle class="ring" cx="260" cy="260" r="238"/>
+      <circle class="ring ring-outer" cx="260" cy="260" r="196"/>
+      <circle class="ring" cx="260" cy="260" r="120"/>
+    </svg>
+
+    <div class="hub">
+      <span class="lab">PAYMENTS OVERVIEW</span>
+      <span class="n">₹4,28,500</span>
+      <span class="c">collected</span>
+    </div>
+
+    <div class="sat sat-1">
+      <span class="d d-paid" aria-hidden="true"></span>
+      <span><span class="tx">₹29,500</span><span class="lb">Milestone 2 — Design · Paid</span></span>
+    </div>
+    <div class="sat sat-2">
+      <span class="d d-pend" aria-hidden="true"></span>
+      <span><span class="tx">₹48,000</span><span class="lb">Milestone 3 — Frontend · Pending</span></span>
+    </div>
+    <div class="sat sat-3">
+      <span class="d d-due" aria-hidden="true"></span>
+      <span><span class="tx">₹62,000</span><span class="lb">Final payment · Due</span></span>
+    </div>
+  </div>
+  <p class="stamp">PREVIEW · ILLUSTRATIVE · ORBIT PAUSES ON HOVER OR FOCUS</p>
+
+  <div class="below">
+    <ul class="rails"><li>Razorpay</li><li>Bank</li><li>UPI</li><li>PCI</li><li>India rails</li></ul>
+    <p class="note"><b>Preview, not a live checkout</b> — satellites show the milestone gates, not a payment action.</p>
+  </div>
+</main>
+
+<script>document.documentElement.classList.add('js');</script>
+<script>
+(function(){
+  var btn=document.getElementById('theme-toggle'); if(!btn) return;
+  var root=document.documentElement;
+  function sync(){
+    var dark=root.getAttribute('data-theme')==='dark';
+    btn.setAttribute('aria-pressed',dark?'true':'false');
+    btn.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');
+  }
+  sync();
+  btn.addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')==='dark';
+    root.setAttribute('data-theme',dark?'light':'dark');
+    try{localStorage.setItem('nl-theme',dark?'light':'dark');}catch(e){}
+    sync();
+  });
+})();
+</script>
+</body>
+</html>

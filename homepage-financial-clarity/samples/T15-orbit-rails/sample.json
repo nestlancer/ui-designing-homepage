@@ -1,0 +1,32 @@
+{
+  "id": "T15",
+  "name": "Orbit Rails",
+  "thesis": "The collected total sits in a hub at the centre; the three milestone payments orbit it as satellites with amounts and states, and the India rails close the composition as a footnote line.",
+  "analysis_link": "G10 (circular composition) + G1 (no number animation; only an ambient ring rotates) + G5 (hub total visually separate from satellite payments) + G9 (light/dark parity: every surface flips on tokens, no dead hexes)",
+  "shapes_primary": [
+    "concentric circles",
+    "capsule satellites"
+  ],
+  "mood": "systemic · calm · orbital",
+  "signature_motion": "dashed outer ring rotates once every 46 s and pauses on hover/focus-within; fully disabled under prefers-reduced-motion",
+  "axes": {
+    "geometry": "radial hub-and-satellite layout",
+    "shape_language": "circles and capsules",
+    "hierarchy": "hub total → satellites → rails line",
+    "material": "white on soft mint radial",
+    "motion": "ambient ring rotation (pausable)"
+  },
+  "treats_gaps": [
+    "G1",
+    "G5",
+    "G10"
+  ],
+  "authored": "manual-artist",
+  "locked_content": "H2, support, three rows with amounts and states, ₹4,28,500 collected, PREVIEW · ILLUSTRATIVE, Preview, not a live checkout, Razorpay · Bank · UPI · PCI · India rails",
+  "file": "samples/T15-orbit-rails/index.html",
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "theme_notes": "The dashed orbit turns teal-tinted and the hub gains a radial halo in dark; satellite pills lift with a deeper shadow."
+}

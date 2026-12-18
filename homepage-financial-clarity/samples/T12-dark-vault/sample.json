@@ -1,0 +1,33 @@
+{
+  "id": "T12",
+  "name": "Dark Vault",
+  "thesis": "A dark-native money surface: a vault dial with hairlines and one lit arc, ledger rows on the right, the total as a lit instrument — the money lab previously had no dark-native treatment.",
+  "analysis_link": "G9 (on-token dark posture instead of lavender mesh) + G4 (an arc that is legible when static) + G6 (total is the brightest object) + G9 (light/dark parity: every surface flips on tokens, no dead hexes)",
+  "shapes_primary": [
+    "concentric circles",
+    "dial ticks",
+    "ledger rows"
+  ],
+  "mood": "night · instrument · secure",
+  "signature_motion": "the lit arc draws once (1.1 s) with a soft teal glow; reduced motion renders the arc complete immediately",
+  "axes": {
+    "geometry": "dial left, ledger right",
+    "shape_language": "concentric rings",
+    "hierarchy": "dial total → ledger rows → rails → notice",
+    "material": "dark navy (--band / dark tokens), teal glow",
+    "motion": "single arc draw + glow"
+  },
+  "treats_gaps": [
+    "G4",
+    "G6",
+    "G9"
+  ],
+  "authored": "manual-artist",
+  "locked_content": "H2, support, three rows, ₹4,28,500 collected, PREVIEW · ILLUSTRATIVE, Preview, not a live checkout, Razorpay · Bank · UPI · PCI · India rails",
+  "file": "samples/T12-dark-vault/index.html",
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "theme_notes": "This one is dark-native. It now leads with light tokens and keeps the original dark palette behind [data-theme=\"dark\"], so nothing about the vault look was lost."
+}

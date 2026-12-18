@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function(){try{
+  var t=new URLSearchParams(location.search).get('theme');
+  if(!t){t=localStorage.getItem('nl-theme');}
+  if(t!=='dark'&&t!=='light'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+  document.documentElement.setAttribute('data-theme',t);
+}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
+</script>
+<title>T14 · Pill Ledger — FIG 03 money surface</title>
+<meta name="description" content="Temp financial-clarity lab, template T14: a ledger made entirely of capsules — pill length is the amount, the total is one long pill.">
+<style>
+:root{
+  --bg:#f9fbfc;--surface:#fff;--surface-2:#f4f8f9;--tint:#edf4f6;--mint:#eef7f5;
+  --ink:#0a2543;--ink-2:#123a5e;--body:#4a5c6e;--muted:#5f7080;--line:#e3ebe9;
+  --teal:#1f7a72;--teal-soft:#d9ece9;--pending:#8a4b00;
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:ui-monospace,"IBM Plex Mono","SF Mono",Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --bg:#0b1720;--surface:#0f1e29;--surface-2:#12242f;--tint:#102530;--mint:#10272a;
+  --ink:#e8eef4;--ink-2:#d3dde6;--body:#b9c6d0;--muted:#8aa0b3;--line:rgba(255,255,255,.10);
+  --teal:#2fa59b;--teal-soft:#14343a;--pending:#e0b062;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--body);font-family:var(--font);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h2,p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;z-index:20;background:#fff;color:var(--ink);padding:10px 14px;border-radius:8px;border:1px solid var(--line)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:999px}
+.bar{display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:1px solid var(--line)}
+.bar img{height:22px;width:80px}
+.bar .tag{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--muted)}
+.bar a{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--teal);text-decoration:none;white-space:nowrap}
+.bar a:hover{text-decoration:underline}
+.wrap{max-width:1060px;margin:0 auto;padding:clamp(26px,4.4vw,54px) 22px clamp(42px,6vw,70px)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--teal);font-weight:600}
+h2{color:var(--ink);font-size:clamp(27px,4vw,42px);line-height:1.1;letter-spacing:-.025em;margin:12px 0 10px;max-width:22ch}
+.support{font-size:clamp(15px,1.5vw,16.5px);max-width:52ch}
+
+.pillwrap{margin-top:clamp(24px,4vw,40px);background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:0 12px 34px -24px rgba(10,37,67,.35);padding:clamp(16px,2.6vw,28px)}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--muted);margin-bottom:14px}
+
+.total-pill{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:linear-gradient(100deg,#eef8f6,#dcefed);border:1px solid #cfe4e1;border-radius:999px;padding:16px clamp(18px,3vw,30px)}
+.total-pill .n{font-size:clamp(28px,4.4vw,44px);font-weight:700;color:var(--ink);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.total-pill .c{font-size:13px;color:var(--ink-2);margin-left:10px}
+.total-pill .tagline{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--muted)}
+
+.pills{margin-top:18px;display:grid;gap:10px}
+.pill{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0}
+.track{position:relative;height:52px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}
+.fill{position:absolute;inset:0 auto 0 0;width:var(--w);border-radius:999px;display:flex;align-items:center;gap:10px;padding:0 clamp(12px,2vw,20px);min-width:0}
+.fill .nm{color:#fff;font-weight:600;font-size:clamp(12.5px,1.5vw,14.5px);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fill .st{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:rgba(255,255,255,.86);white-space:nowrap}
+.p-paid{background:linear-gradient(90deg,#1b6d66,#22786f)}
+.p-pend{background:linear-gradient(90deg,#7a4200,#96601a)}
+.p-due{background:linear-gradient(90deg,#42596c,#54708a)}
+.pill .amt{font-size:clamp(18px,2.4vw,24px);font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap}
+.tail{display:flex;align-items:center;gap:10px;min-width:0}
+.foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.rails{display:flex;gap:6px;flex-wrap:wrap}
+.rails li{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+.note{font-size:12.5px;color:var(--muted);max-width:44ch}
+.note b{color:var(--ink-2);font-weight:600}
+.js .fill{width:0}
+.js .fill.go{width:var(--w);transition:width .75s cubic-bezier(.22,.68,0,1)}
+.js .pills .pill:nth-child(2) .fill.go{transition-delay:.1s}
+.js .pills .pill:nth-child(3) .fill.go{transition-delay:.2s}
+@media (max-width:620px){
+  .pill{grid-template-columns:1fr;gap:6px}
+  .track{height:52px}
+  .pill .amt{justify-self:end}
+  .total-pill{border-radius:22px}
+  .total-pill .tagline{display:none}
+  /* the narrowest fills can no longer hold name + status on one line: stack them
+     inside the same bar so nothing is truncated at 360 px */
+  .fill{flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;padding:0 8px}
+  .fill .nm{font-size:clamp(9.8px,2.7vw,11.5px);line-height:1.15}
+  .fill .st{font-size:8.5px;letter-spacing:.1em}
+}
+/* dark: the total pill sinks into the card, fills keep their own hue */
+[data-theme="dark"] .total-pill{background:linear-gradient(100deg,rgba(47,165,155,.16),rgba(47,165,155,.05));border-color:rgba(63,184,171,.28)}
+[data-theme="dark"] .track{background:#0c1a23}
+[data-theme="dark"] .p-paid{background:linear-gradient(90deg,#1b6d66,#227e76)}
+[data-theme="dark"] .p-pend{background:linear-gradient(90deg,#844a00,#9d5d09)}
+[data-theme="dark"] .p-due{background:linear-gradient(90deg,#3f5568,#5a7690)}
+[data-theme="dark"] .pillwrap{box-shadow:0 18px 44px -28px rgba(0,0,0,.9)}
+@media (prefers-reduced-motion:reduce){
+  .js .fill{width:var(--w)}
+  .js .fill.go{transition:none}
+}
+
+@media (max-width:520px){.bar{gap:10px}.bar .tag{max-width:38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;letter-spacing:.08em}.bar a{flex:0 0 auto}}
+
+.bar a{white-space:nowrap}
+.theme-fab{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);display:grid;place-items:center;cursor:pointer;padding:0;margin-left:auto;flex:0 0 auto}
+.theme-fab:hover{border-color:var(--teal);color:var(--teal)}
+.theme-fab svg{width:16px;height:16px;display:block}
+.theme-fab .i-moon{display:none}
+[data-theme="dark"] .theme-fab .i-sun{display:none}
+[data-theme="dark"] .theme-fab .i-moon{display:block}
+.bar .logo-dark{display:none}
+[data-theme="dark"] .bar .logo-light{display:none}
+[data-theme="dark"] .bar .logo-dark{display:block}
+</style>
+</head>
+<body>
+<a class="skip" href="#money">Skip to money section</a>
+<div class="bar">
+  <img class="logo-light" src="../../assets/logo-full-light.svg" alt="Nestlancer" width="80" height="22">
+  <img class="logo-dark" src="../../assets/logo-full-dark.svg" alt="" width="80" height="22" aria-hidden="true">
+  <span class="tag">MONEY LAB · T14 PILL LEDGER</span>
+  <button class="theme-fab" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+    <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+    <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg>
+  </button>
+  <a href="../../index.html">All templates →</a>
+</div>
+
+<main class="wrap" id="money">
+  <p class="eyebrow">FIG 03 · MONEY SURFACE</p>
+  <h2>Financial clarity for every milestone.</h2>
+  <p class="support">Milestone gates, tabular ₹, and India rails — finance your team can audit.</p>
+
+  <div class="pillwrap">
+    <div class="top"><span>PILL LEDGER · NL-204</span><span>PREVIEW · ILLUSTRATIVE</span></div>
+
+    <div class="total-pill">
+      <p><span class="n">₹4,28,500</span><span class="c">collected</span></p>
+      <span class="tagline">PILL LENGTH = AMOUNT</span>
+    </div>
+
+    <div class="pills">
+      <div class="pill">
+        <div class="track"><div class="fill p-paid" style="--w:47.6%"><span class="nm">Milestone 2 — Design</span><span class="st">PAID</span></div></div>
+        <p class="tail"><span class="amt">₹29,500</span></p>
+      </div>
+      <div class="pill">
+        <div class="track"><div class="fill p-pend" style="--w:77.4%"><span class="nm">Milestone 3 — Frontend</span><span class="st">PENDING</span></div></div>
+        <p class="tail"><span class="amt">₹48,000</span></p>
+      </div>
+      <div class="pill">
+        <div class="track"><div class="fill p-due" style="--w:100%"><span class="nm">Final payment</span><span class="st">DUE</span></div></div>
+        <p class="tail"><span class="amt">₹62,000</span></p>
+      </div>
+    </div>
+
+    <div class="foot">
+      <ul class="rails"><li>Razorpay</li><li>Bank</li><li>UPI</li><li>PCI</li><li>India rails</li></ul>
+      <p class="note"><b>Preview, not a live checkout</b> — pills illustrate the milestone amounts, not a payment UI.</p>
+    </div>
+  </div>
+</main>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var fills = document.querySelectorAll('.fill');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) { fills.forEach(function(f){ f.classList.add('go'); }); return; }
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('go'); io.unobserve(e.target); } });
+  }, {threshold:.25});
+  fills.forEach(function(f){ io.observe(f); });
+})();
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('theme-toggle'); if(!btn) return;
+  var root=document.documentElement;
+  function sync(){
+    var dark=root.getAttribute('data-theme')==='dark';
+    btn.setAttribute('aria-pressed',dark?'true':'false');
+    btn.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');
+  }
+  sync();
+  btn.addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')==='dark';
+    root.setAttribute('data-theme',dark?'light':'dark');
+    try{localStorage.setItem('nl-theme',dark?'light':'dark');}catch(e){}
+    sync();
+  });
+})();
+</script>
+</body>
+</html>

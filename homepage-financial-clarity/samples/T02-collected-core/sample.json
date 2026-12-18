@@ -1,0 +1,35 @@
+{
+  "id": "T02",
+  "name": "Collected Core",
+  "thesis": "One donut: the three open payments are three arcs proportional to their amounts, wrapped around the collected total at the core — the chart the truth screenshot left empty, delivered as the layout itself.",
+  "analysis_link": "G4 (empty chart region in 013; M05's bars never render) + G6 (money must be the largest mass) + G2 (one status colour contract) + G9 (light/dark parity: every surface flips on tokens, no dead hexes)",
+  "shapes_primary": [
+    "ring / donut",
+    "arcs",
+    "circle"
+  ],
+  "mood": "instrumental · measured · calm",
+  "signature_motion": "arcs grow from 0 to their proportional dash length (850 ms, 120 ms stagger, cubic-bezier(.22,.68,0,1)); numerals are static in the DOM at all times",
+  "axes": {
+    "geometry": "radial chart left, legend rows right",
+    "shape_language": "ring segments",
+    "hierarchy": "core total → legend rows → rails footnote",
+    "material": "single elevated card on a mint radial wash",
+    "motion": "stroke-dasharray growth only"
+  },
+  "treats_gaps": [
+    "G1",
+    "G2",
+    "G4",
+    "G6",
+    "G10"
+  ],
+  "authored": "manual-artist",
+  "locked_content": "H2, support, three rows (Paid ₹29,500 / Pending ₹48,000 / Due ₹62,000), ₹4,28,500 collected, PREVIEW · ILLUSTRATIVE, Preview, not a live checkout, Razorpay · Bank · UPI · PCI · India rails",
+  "file": "samples/T02-collected-core/index.html",
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "theme_notes": "Donut arcs and legend dots share one palette in both themes; the ring track goes from #eef3f5 to #182931 so the unfilled span stays legible without glowing."
+}

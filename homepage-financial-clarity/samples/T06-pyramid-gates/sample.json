@@ -1,0 +1,34 @@
+{
+  "id": "T06",
+  "name": "Pyramid Gates",
+  "thesis": "Three trapezoid tiers stack into a gate pyramid — paid at the apex, pending in the middle, due at the base — so the approval-gate logic is geometric, with the legend and plinth total beside it.",
+  "analysis_link": "G2 (one status-colour contract: teal / amber / slate) + G10 (shape-led) + G11 (sans numerals, mono only for labels) + G9 (light/dark parity: every surface flips on tokens, no dead hexes)",
+  "shapes_primary": [
+    "trapezoids",
+    "triangle silhouette",
+    "plinth rule"
+  ],
+  "mood": "structural · gated · deliberate",
+  "signature_motion": "tiers settle upward from the base (translateY 12 px + opacity, 100 ms apart); nothing about the figures moves",
+  "axes": {
+    "geometry": "centred pyramid + right-hand legend rows + full-width plinth",
+    "shape_language": "trapezoid tiers, width ramp = amount ramp",
+    "hierarchy": "tier amounts → legend names/states → plinth total → rails",
+    "material": "white card, mint plinth",
+    "motion": "tier settle"
+  },
+  "treats_gaps": [
+    "G1",
+    "G2",
+    "G10",
+    "G11"
+  ],
+  "authored": "manual-artist",
+  "locked_content": "H2, support, three rows, ₹4,28,500 collected, PREVIEW · ILLUSTRATIVE, Preview, not a live checkout, Razorpay · Bank · UPI · PCI · India rails",
+  "file": "samples/T06-pyramid-gates/index.html",
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "theme_notes": "Tier fills move to dedicated --tier-1/2/3 tokens (SVG polygons get them via inline style, not attributes); the plinth becomes a teal wash instead of a mint one."
+}

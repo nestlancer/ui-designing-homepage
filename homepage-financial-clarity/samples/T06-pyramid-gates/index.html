@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function(){try{
+  var t=new URLSearchParams(location.search).get('theme');
+  if(!t){t=localStorage.getItem('nl-theme');}
+  if(t!=='dark'&&t!=='light'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+  document.documentElement.setAttribute('data-theme',t);
+}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
+</script>
+<title>T06 · Pyramid Gates — FIG 03 money surface</title>
+<meta name="description" content="Temp financial-clarity lab, template T06: three trapezoid gates stacked into a pyramid, paid at the apex, due at the base.">
+<style>
+:root{
+  --bg:#f9fbfc;--surface:#fff;--surface-2:#f4f8f9;--tint:#edf4f6;--mint:#eef7f5;
+  --ink:#0a2543;--ink-2:#123a5e;--body:#4a5c6e;--muted:#5f7080;--line:#e3ebe9;
+  --teal:#1f7a72;--teal-soft:#d9ece9;--pending:#8a4b00;--tier-1:#1f7a72;--tier-2:#8a4b00;--tier-3:#576e86;
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:ui-monospace,"IBM Plex Mono","SF Mono",Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --bg:#0b1720;--surface:#0f1e29;--surface-2:#12242f;--tint:#102530;--mint:#10272a;
+  --ink:#e8eef4;--ink-2:#d3dde6;--body:#b9c6d0;--muted:#8aa0b3;--line:rgba(255,255,255,.10);
+  --teal:#2fa59b;--teal-soft:#14343a;--pending:#e0b062;
+  --tier-1:#227e76;--tier-2:#9c5706;--tier-3:#54718a;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--body);font-family:var(--font);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h2,p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;z-index:20;background:#fff;color:var(--ink);padding:10px 14px;border-radius:8px;border:1px solid var(--line)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:4px}
+.bar{display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:1px solid var(--line)}
+.bar img{height:22px;width:80px}
+.bar .tag{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--muted)}
+.bar a{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--teal);text-decoration:none}
+.bar a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:clamp(28px,5vw,56px) 22px clamp(40px,6vw,68px)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--teal);font-weight:600}
+h2{color:var(--ink);font-size:clamp(27px,4vw,42px);line-height:1.1;letter-spacing:-.025em;margin:12px 0 10px;max-width:22ch}
+.support{font-size:clamp(15px,1.5vw,16.5px);max-width:52ch}
+
+.gate-card{margin-top:clamp(24px,4vw,40px);background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 34px rgba(10,37,67,.08);overflow:hidden}
+.gate-body .pyramid svg{filter:none}
+.gate-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;padding:14px clamp(16px,2.4vw,26px);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--muted);background:linear-gradient(180deg,var(--mint),rgba(255,255,255,0))}
+.gate-body{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(14px,3vw,34px);padding:clamp(18px,3vw,30px);align-items:center}
+@media (max-width:820px){.gate-body{grid-template-columns:1fr}}
+
+.pyramid{position:relative}
+.pyramid svg{display:block;width:100%;height:auto;overflow:visible}
+.tier{transform-origin:center;opacity:1}
+.js .tier{opacity:0;transform:translateY(12px)}
+.js .tier.go{opacity:1;transform:none;transition:opacity .45s ease-out,transform .55s cubic-bezier(.22,.68,0,1)}
+.js .tier:nth-of-type(2){transition-delay:.1s}
+.js .tier:nth-of-type(3){transition-delay:.2s}
+.t-label{font-family:var(--font);font-weight:700;font-size:19px;fill:#fff;letter-spacing:-.01em}
+.t-sub{font-family:var(--mono);font-size:9.6px;letter-spacing:.14em;fill:rgba(255,255,255,.95)}
+
+.rows{display:grid;grid-template-rows:repeat(3,1fr);gap:6px;min-height:240px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);min-width:0}
+.row .sw{width:10px;height:34px;border-radius:6px;flex:0 0 auto}
+.sw-paid{background:var(--tier-1)}.sw-pend{background:var(--tier-2)}.sw-due{background:var(--tier-3)}
+.row .txt{min-width:0}
+.row b{display:block;color:var(--ink);font-size:14.5px;font-weight:600;line-height:1.3;letter-spacing:-.01em}
+.row .st{font-family:var(--mono);font-size:10px;letter-spacing:.12em;margin-top:4px;display:block}
+.st-paid{color:var(--teal)}.st-pend{color:var(--pending)}.st-due{color:var(--muted)}
+.row .gate{margin-left:auto;font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap}
+
+.plinth{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;padding:16px clamp(16px,2.4vw,26px);background:linear-gradient(180deg,#f7fbfb,var(--mint))}
+.plinth .sum{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.plinth .sum b{font-size:clamp(24px,3.2vw,32px);color:var(--ink);font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.plinth .sum span{font-size:13.5px;color:var(--muted)}
+.rails{display:flex;gap:6px;flex-wrap:wrap}
+.rails li{font-family:var(--mono);font-size:11px;letter-spacing:.05em;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 9px}
+.note{padding:0 clamp(16px,2.4vw,26px) 16px;font-size:12.5px;color:var(--muted)}
+.note b{color:var(--ink-2);font-weight:600}
+@media (max-width:520px){
+  .gate-body{padding:16px 12px}
+  .row .gate{display:none}
+  .rows{min-height:0}
+  .note{padding:0 14px 14px}
+}
+/* dark: keep tier fills saturated, deepen the plinth instead of the walls */
+[data-theme="dark"] .gate-top{background:linear-gradient(180deg,#12292e,rgba(255,255,255,0))}
+[data-theme="dark"] .plinth{background:linear-gradient(180deg,rgba(47,165,155,.07),rgba(47,165,155,.02))}
+[data-theme="dark"] .gate-card{box-shadow:0 18px 44px rgba(0,0,0,.5)}
+[data-theme="dark"] .t-sub{fill:rgba(255,255,255,.9)}
+@media (prefers-reduced-motion:reduce){
+  .js .tier{opacity:1;transform:none}
+  .js .tier.go{transition:none}
+}
+
+@media (max-width:520px){.bar{gap:10px}.bar .tag{max-width:38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;letter-spacing:.08em}.bar a{flex:0 0 auto}}
+
+.bar a{white-space:nowrap}
+.theme-fab{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);display:grid;place-items:center;cursor:pointer;padding:0;margin-left:auto;flex:0 0 auto}
+.theme-fab:hover{border-color:var(--teal);color:var(--teal)}
+.theme-fab svg{width:16px;height:16px;display:block}
+.theme-fab .i-moon{display:none}
+[data-theme="dark"] .theme-fab .i-sun{display:none}
+[data-theme="dark"] .theme-fab .i-moon{display:block}
+.bar .logo-dark{display:none}
+[data-theme="dark"] .bar .logo-light{display:none}
+[data-theme="dark"] .bar .logo-dark{display:block}
+</style>
+</head>
+<body>
+<a class="skip" href="#money">Skip to money section</a>
+<div class="bar">
+  <img class="logo-light" src="../../assets/logo-full-light.svg" alt="Nestlancer" width="80" height="22">
+  <img class="logo-dark" src="../../assets/logo-full-dark.svg" alt="" width="80" height="22" aria-hidden="true">
+  <span class="tag">MONEY LAB · T06 PYRAMID GATES</span>
+  <button class="theme-fab" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+    <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+    <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg>
+  </button>
+  <a href="../../index.html">All templates →</a>
+</div>
+
+<main class="wrap" id="money">
+  <p class="eyebrow">FIG 03 · MONEY SURFACE</p>
+  <h2>Financial clarity for every milestone.</h2>
+  <p class="support">Milestone gates, tabular ₹, and India rails — finance your team can audit.</p>
+
+  <div class="gate-card">
+    <div class="gate-top"><span>GATE PYRAMID · NL-204</span><span>PREVIEW · ILLUSTRATIVE</span></div>
+    <div class="gate-body">
+      <div class="pyramid">
+        <svg viewBox="0 0 600 320" role="img" aria-label="Three stacked gates: Milestone 2 paid ₹29,500 at the apex, Milestone 3 pending ₹48,000 in the middle, final payment ₹62,000 due at the base">
+          <g class="tier">
+            <polygon points="248,10 352,10 400,98 200,98" style="fill:var(--tier-1)"/>
+            <text class="t-label" x="300" y="52" text-anchor="middle">₹29,500</text>
+            <text class="t-sub" x="300" y="72" text-anchor="middle">GATE 02 · PAID</text>
+          </g>
+          <g class="tier">
+            <polygon points="200,98 400,98 464,204 136,204" style="fill:var(--tier-2)"/>
+            <text class="t-label" x="300" y="146" text-anchor="middle">₹48,000</text>
+            <text class="t-sub" x="300" y="166" text-anchor="middle">GATE 03 · PENDING</text>
+          </g>
+          <g class="tier">
+            <polygon points="136,204 464,204 540,308 60,308" style="fill:var(--tier-3)"/>
+            <text class="t-label" x="300" y="252" text-anchor="middle">₹62,000</text>
+            <text class="t-sub" x="300" y="272" text-anchor="middle">FINAL · DUE</text>
+          </g>
+        </svg>
+      </div>
+
+      <ul class="rows">
+        <li class="row">
+          <span class="sw sw-paid" aria-hidden="true"></span>
+          <span class="txt"><b>Milestone 2 — Design</b><span class="st st-paid">PAID</span></span>
+          <span class="gate">₹29,500</span>
+        </li>
+        <li class="row">
+          <span class="sw sw-pend" aria-hidden="true"></span>
+          <span class="txt"><b>Milestone 3 — Frontend</b><span class="st st-pend">PENDING</span></span>
+          <span class="gate">₹48,000</span>
+        </li>
+        <li class="row">
+          <span class="sw sw-due" aria-hidden="true"></span>
+          <span class="txt"><b>Final payment</b><span class="st st-due">DUE</span></span>
+          <span class="gate">₹62,000</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="plinth">
+      <p class="sum"><b>₹4,28,500</b><span>collected</span></p>
+      <ul class="rails"><li>Razorpay</li><li>Bank</li><li>UPI</li><li>PCI</li><li>India rails</li></ul>
+    </div>
+    <p class="note"><b>Preview, not a live checkout</b> — gate widths illustrate the milestone amounts.</p>
+  </div>
+</main>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var tiers = document.querySelectorAll('.tier');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) { tiers.forEach(function(t){ t.classList.add('go'); }); return; }
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('go'); io.unobserve(e.target); } });
+  }, {threshold:.2});
+  tiers.forEach(function(t){ io.observe(t); });
+})();
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('theme-toggle'); if(!btn) return;
+  var root=document.documentElement;
+  function sync(){
+    var dark=root.getAttribute('data-theme')==='dark';
+    btn.setAttribute('aria-pressed',dark?'true':'false');
+    btn.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');
+  }
+  sync();
+  btn.addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')==='dark';
+    root.setAttribute('data-theme',dark?'light':'dark');
+    try{localStorage.setItem('nl-theme',dark?'light':'dark');}catch(e){}
+    sync();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "id": "T14",
+  "name": "Pill Ledger",
+  "thesis": "The whole surface is capsules: a long total pill and three payment pills whose lengths are their amounts, with the name and state living inside the pill.",
+  "analysis_link": "G4 (proportion visible without motion) + G10 (capsule shape language) + G7 (name/state/amount stay in one visual row at 360) + G9 (light/dark parity: every surface flips on tokens, no dead hexes)",
+  "shapes_primary": [
+    "capsules / pills",
+    "rounded track"
+  ],
+  "mood": "friendly · systematic · soft",
+  "signature_motion": "pill fills grow left→right (750 ms, 100 ms stagger); numerals static",
+  "axes": {
+    "geometry": "stacked full-width pills inside one card",
+    "shape_language": "capsule everything",
+    "hierarchy": "total pill → three payment pills → rails footnote",
+    "material": "soft gradients inside white card",
+    "motion": "width growth"
+  },
+  "treats_gaps": [
+    "G4",
+    "G7",
+    "G10"
+  ],
+  "authored": "manual-artist",
+  "locked_content": "H2, support, three rows, ₹4,28,500 collected, PREVIEW · ILLUSTRATIVE, Preview, not a live checkout, Razorpay · Bank · UPI · PCI · India rails",
+  "file": "samples/T14-pill-ledger/index.html",
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "theme_notes": "Fills keep their own gradients in both themes (only nudged for contrast); the total pill turns from mint gradient to a teal-glass gradient."
+}
